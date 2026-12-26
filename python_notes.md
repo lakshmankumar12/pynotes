@@ -2659,7 +2659,7 @@ with daemon.DaemonContext():
 ```python
 import csv
 
-with open("file_name.csv") as fd:
+with open("file_name.csv", newline="") as fd:
     csv_lines = csv.reader(fd)
     for row in csv_lines:
         print("col-0:%d col-1:%s"%(row[0],row[1]))
@@ -2678,7 +2678,7 @@ For writing
 
 ```
 c = csv.writer(filehandle_from_open)
-c = csv.writer(f, quoting=csv.QUOTE_ALL)
+c = csv.writer(f, quoting=csv.QUOTE_ALL)  ## ensure f was opend with newline=""
 ```
 
 * dict reader/writer
@@ -3378,4 +3378,23 @@ https://stackoverflow.com/a/57015304/25560091
 ```
 
 
+## functools
 
+
+```python
+from functools import reduce
+
+## result is a scaler - end of all iterations
+result = reduce(func, iterable, initial_value=0)
+## silly , but illustrates -- note python has a builtin-sum
+my_sum = reduce(lambda a,i: a+i, my_list)
+
+## result is another iterator
+##   func takes 2 args , running sum + current val
+##   if you supply a initial, that will be start val - so your result will be n+1 in size
+another_iterable = accumulate(iterable, func=operator.add, initial)
+running_sum = accumulate(my_list)
+
+
+
+```
